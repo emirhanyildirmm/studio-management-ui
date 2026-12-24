@@ -81,3 +81,4 @@
   main { padding: 0; }
   .bar { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }
+.report-controls + .report-range { margin-top: 14px; }
