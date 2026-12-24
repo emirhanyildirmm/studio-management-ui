@@ -47,3 +47,6 @@
   .registration-name { flex-basis: 60%; }
   .session-summary { padding: 18px; }
 }
+
+.form-title { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+.form-title h2 { margin: 0; }

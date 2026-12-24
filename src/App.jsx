@@ -7,6 +7,7 @@ import CatalogPage from './pages/CatalogPage.jsx';
 import SessionsPage from './pages/SessionsPage.jsx';
 import SessionDetailPage from './pages/SessionDetailPage.jsx';
 import MembersPage from './pages/MembersPage.jsx';
+import DuesPage from './pages/DuesPage.jsx';
 import MemberRecordsPage from './pages/MemberRecordsPage.jsx';
 
 export default function App() {
@@ -25,6 +26,8 @@ export default function App() {
   else if (page === 'sessions') content = <SessionsPage key={route} startCreating={id === 'new'}/>;
   else if (page === 'session') content = <SessionDetailPage key={id} sessionId={id}/>;
   else if (page === 'members') content = <MembersPage key={route} startCreating={id === 'new'}/>;
+  // Kimlik yoksa dönem listesi, varsa seçilen üyenin aidat ekranı açılır.
+  else if (page === 'dues' && !id) content = <DuesPage/>;
   else if (['registrations', 'dues'].includes(page)) content = <MemberRecordsPage key={page} kind={page} memberId={id}/>;
   else content = <section className="panel form-panel"><h1>Sayfa bulunamadı</h1><a href="#home" className="button primary">Genel Bakış’a dön</a></section>;
   return <DashboardLayout page={page}>{content}</DashboardLayout>;

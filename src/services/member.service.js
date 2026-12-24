@@ -59,3 +59,12 @@ export function updateMemberDue(memberId, period, { amount, isPaid }) {
     body: { amount: Number(amount), isPaid },
   });
 }
+
+// Seçilen dönemin bütün aidat kayıtları, üye adlarıyla birlikte gelir.
+export function getMemberDues(period, options) {
+  return request(`/api/members/getMemberDues/${period}`, options);
+}
+
+export function deleteMemberDue(memberId, period) {
+  return request(`/api/members/deleteMemberDue/${memberId}/${period}`, { method: 'DELETE' });
+}
