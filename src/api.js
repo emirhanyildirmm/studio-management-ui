@@ -25,6 +25,8 @@ export async function request(path, { method = 'GET', body, signal } = {}) {
       ? 'API’ye ulaşılamadı. API kapalı olabilir; bağlantıyı ve CORS ayarını kontrol edin.'
       : 'API yanıtı alınamadı. İşlem kaydedilmiş olabilir; yeniden göndermeden önce listeyi yenileyerek kontrol edin.');
   }
+  // Silme işlemi 204 döner; bu yanıtın gövdesi olmadığı için JSON okunmaz.
+  if (response.status === 204) return null;
   // API'nin JSON yanıtını JavaScript'te kullanabileceğimiz veriye dönüştürürüz.
   const data = await response.json().catch(() => null);
   if (!response.ok) {

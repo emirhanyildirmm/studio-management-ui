@@ -1,0 +1,11 @@
+/* Projeye eklenen ekranların stilleri. Renkler studio-theme.css içindeki değişkenlerden gelir. */
+.danger { background: #9c3f35; color: #fff; }
+.danger:hover { background: #7f3029; }
+.text-button.danger-text { color: #9c3f35; }
+
+.confirm-dialog { width: min(460px, calc(100vw - 32px)); border: 1px solid var(--border); border-radius: 16px; padding: 26px; background: var(--paper); color: inherit; box-shadow: 0 24px 60px #1b2a2140; }
+.confirm-dialog::backdrop { background: #17261db3; }
+.confirm-text { color: var(--muted); font-size: .94rem; margin-bottom: 18px; }
+.confirm-text strong { color: #25342b; }
+.confirm-dialog .feedback { padding: 16px 18px; margin: 0; }
+.confirm-dialog .form-actions { justify-content: flex-end; }

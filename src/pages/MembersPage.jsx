@@ -1,9 +1,10 @@
 // Üye listesini, aramayı ve üye ekleme veya düzenleme ekranını yönetir.
 import { useCallback, useState } from 'react';
-import { createMember, getMemberById, getMembers, updateMember } from '../services/member.service.js';
+import { createMember, deleteMember, getMemberById, getMembers, updateMember } from '../services/member.service.js';
 import useResource from '../hooks/useResource.js';
 import { PageHeading, Resource } from '../components/Feedback.jsx';
 import EditForm, { nameField } from '../components/EditForm.jsx';
+import ConfirmDelete from '../components/ConfirmDelete.jsx';
 import Icon from '../components/Icon.jsx';
 
 function MemberEditor({ id, onSaved, onCancel }) {
@@ -34,6 +35,7 @@ export default function MembersPage({ startCreating = false }) {
   const members = useResource(getMembers);
   const [query, setQuery] = useState('');
   const [editing, setEditing] = useState(startCreating ? {} : null);
+  const [deleting, setDeleting] = useState(null);
   const [notice, setNotice] = useState('');
   return (
     <>
@@ -74,6 +76,23 @@ export default function MembersPage({ startCreating = false }) {
             members.reload();
           }}
         />
+      )}
+      {deleting && (
+        <ConfirmDelete
+          title="Üye silinsin mi?"
+          confirmLabel="Üyeyi sil"
+          onConfirm={() => deleteMember(deleting.id)}
+          onClose={() => setDeleting(null)}
+          onDone={() => {
+            if (editing?.id === deleting.id) setEditing(null);
+            setNotice(`${deleting.name} (#${deleting.id}) silindi.`);
+            setDeleting(null);
+            members.reload();
+          }}
+        >
+          <strong>{deleting.name} (#{deleting.id})</strong> kalıcı olarak silinir. Ders kayıtları ve
+          ödenmemiş aidatları da kalkar.
+        </ConfirmDelete>
       )}
       <section className="panel">
         <div className="panel-heading">
@@ -132,6 +151,16 @@ export default function MembersPage({ startCreating = false }) {
                             <a className="text-button" href={`#dues/${member.id}`}>
                               Aidatlar
                             </a>
+                            <button
+                              className="text-button danger-text"
+                              aria-label={`${member.name}, ${member.id} numaralı üyeyi sil`}
+                              onClick={() => {
+                                setDeleting(member);
+                                setNotice('');
+                              }}
+                            >
+                              Sil
+                            </button>
                           </div>
                         </td>
                       </tr>
