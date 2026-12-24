@@ -1,6 +1,6 @@
 # Studio Management UI
 
-Bir pilates stüdyosunun yöneticisi için web paneli. Yönetici üyeleri, ders programını, salonları, eğitmenleri ve aidatları tek yerden yönetir; tahsil edilen ve bekleyen tutarları ayrı ayrı görür.
+Ray Pilates, bir pilates stüdyosunun yöneticisi için web paneli. Yönetici üyeleri, ders programını, salonları, eğitmenleri ve aidatları tek yerden yönetir; tahsil edilen ve bekleyen tutarları ayrı ayrı görür.
 
 - **Hazırlayan:** [Ad Soyad]
 - **Dersler:** BPR215 İnternet Programcılığı I, BPR219 Yazılım Mimarisi
@@ -32,17 +32,24 @@ Servis testleri: `npm test`. Üretim derlemesi: `npm run build`. Stüdyonun adı
 | Oturum detayı | Yoktu | Üyeyi oturuma ekleme ve çıkarma, bekleme listesi |
 | Aidatlar | Tek üyenin dönem kaydını düzenleme | Dönem listesi, tek tıkla ödendi/bekliyor, hatalı kaydı silme |
 | Raporlar | Yoktu | Haftalık ve aylık tahsilat, ayrı bekleyen tutar, günlük grafik, Excel (CSV) ve PDF çıktısı |
-| Genel Bakış | Sayılar ve bugünkü program | Bu ayki tahsilat ve bekleyen aidat kartları |
+| Genel Bakış | Sayılar ve bugünkü program tablosu | Bugünün derslerini salonlara ve saatlere göre gösteren ray çizgisi, tahsilat ve bekleyen aidat özeti |
+| Görünüm | Yeşil hazır tema | Yeni renkler, yazı tipi, logo ve her ders türüne sabit renk |
 
 Geliştirmede yapay zekâ desteği (Claude) kullanıldı.
+
+### Tasarım fikri
+
+Pilates aletinin (reformer) arabası ray üzerinde gider, yayları renklidir. Genel Bakış'ta dersler bu yüzden raylara dizilir ve her ders türü bir yay rengi taşır. Yönetici boş saatleri tabloyu okumadan görür. Dar ekranda saat çizgisi yerine alt alta liste görünür.
 
 ## Dosya düzeni
 
 - `src/App.jsx`: Adrese göre sayfayı seçer. `#session/5` adresindeki `5`, `SessionDetailPage` sayfasına `sessionId` olarak gider.
 - `src/layouts/DashboardLayout.jsx`: Menü, üst çubuk ve alt bilginin ortak yerleşimi.
 - `src/pages/`: Her ekranın içeriği. Eklenenler: `SessionDetailPage`, `DuesPage`, `ReportsPage`.
-- `src/components/`: Tekrar kullanılan parçalar. Eklenenler: `ConfirmDelete`, `WeekCalendar`, `CapacityBadge`, `FinanceCards`, `DailyBars`.
+- `src/components/`: Tekrar kullanılan parçalar. Eklenenler: `DayRail`, `ConfirmDelete`, `WeekCalendar`, `CapacityBadge`, `FinanceCards`, `DailyBars`.
 - `src/services/`: API istekleri. Sayfalar `fetch` çağırmaz, buradaki fonksiyonları kullanır.
+- `src/lessonColor.js`: Ders adına göre renk seçer; aynı ders her ekranda aynı renktedir.
+- `src/studio-theme.css`: Renkler, yazı tipi ve ortak görünüm. `src/project.css`: Eklenen ekranların yerleşimi.
 - `src/api.js`: Ortak istek ve hata işleme.
 - `src/hooks/useResource.js`: Yükleniyor, hata ve veri durumlarını izler (hazır geldi).
 

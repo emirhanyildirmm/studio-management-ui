@@ -1,5 +1,6 @@
 // Bir haftanın oturumlarını günlere dağıtır; veri istemez, listeyi sayfadan alır.
 import { addDays, dayLabel, studioDate } from '../api.js';
+import { lessonColor } from '../lessonColor.js';
 import CapacityBadge from './CapacityBadge.jsx';
 
 export default function WeekCalendar({ start, sessions }) {
@@ -16,12 +17,12 @@ export default function WeekCalendar({ start, sessions }) {
               {day === today && <span className="today-mark">Bugün</span>}
             </h3>
             {items.map((session) => (
-              <a key={session.id} className="week-session" href={`#session/${session.id}`}>
+              <a key={session.id} className={`week-session ${lessonColor(session.lesson)}`} href={`#session/${session.id}`}>
                 <strong>
                   {session.time} {session.lesson}
                 </strong>
                 <span>
-                  {session.room} · {session.trainer}
+                  {session.room}, {session.trainer}
                 </span>
                 <CapacityBadge registered={session.registeredCount} capacity={session.capacity} />
               </a>

@@ -19,6 +19,7 @@ import {
   updateTrainer,
   updateTrainerFee,
 } from '../services/trainer.service.js';
+import { lessonColor } from '../lessonColor.js';
 import useResource from '../hooks/useResource.js';
 import { PageHeading, Resource } from '../components/Feedback.jsx';
 import EditForm, { amountField, nameField } from '../components/EditForm.jsx';
@@ -169,8 +170,9 @@ export default function CatalogPage({ kind }) {
           <div className="catalog-grid">
             {data.map((item) => (
               <article key={item.id} className="catalog-card">
-                <span className="catalog-icon">
-                  <Icon name={config.icon} size={25} />
+                {/* Eğitmende baş harf, ders türünde takvimdeki rengi, salonda simge görünür. */}
+                <span className={`catalog-icon ${kind === 'lessons' ? lessonColor(item.name) : ''}`}>
+                  {kind === 'trainers' ? item.name.slice(0, 1) : kind === 'rooms' && <Icon name={config.icon} size={24} />}
                 </span>
                 <h2>{item.name}</h2>
                 <div className="card-actions">

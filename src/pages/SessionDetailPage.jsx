@@ -9,6 +9,7 @@ import {
   getSessionMembers,
   removeSessionMember,
 } from '../services/session.service.js';
+import { lessonColor } from '../lessonColor.js';
 import useResource from '../hooks/useResource.js';
 import { PageHeading, Resource } from '../components/Feedback.jsx';
 import CapacityBadge from '../components/CapacityBadge.jsx';
@@ -68,11 +69,11 @@ export default function SessionDetailPage({ sessionId }) {
       </PageHeading>
       <Resource resource={session}>
         {(data) => (
-          <section className="panel session-summary">
+          <section className={`session-summary ${lessonColor(data.lesson)}`}>
             <div>
               <h2>{data.lesson}</h2>
-              <p className="muted">
-                {dateLabel(data.date)}, {data.time} · {data.room} · {data.trainer}
+              <p>
+                {dateLabel(data.date)}, {data.time}. {data.room}, {data.trainer}
               </p>
             </div>
             <CapacityBadge registered={data.registeredCount} capacity={data.capacity} />

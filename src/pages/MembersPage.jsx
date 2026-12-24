@@ -130,7 +130,12 @@ export default function MembersPage({ startCreating = false }) {
                   <tbody>
                     {filtered.map((member) => (
                       <tr key={member.id}>
-                        <td className="lesson-name">{member.name}</td>
+                        <td className="lesson-name">
+                          <span className="trainer-cell">
+                            <span className="initial">{member.name.slice(0, 1)}</span>
+                            {member.name}
+                          </span>
+                        </td>
                         <td>#{member.id}</td>
                         <td>
                           <div className="row-actions">

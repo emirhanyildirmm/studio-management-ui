@@ -1,6 +1,7 @@
 // Oturum listesini tablonun satırlarına dönüştürür; kendi başına API isteği göndermez.
 // showDate, onEdit ve onDelete verilmezse Genel Bakış'taki sade tablo görünür.
 import { dateLabel } from '../api.js';
+import { lessonColor } from '../lessonColor.js';
 import CapacityBadge from './CapacityBadge.jsx';
 
 export default function ScheduleTable({ sessions, showDate = false, onEdit, onDelete }) {
@@ -27,7 +28,9 @@ export default function ScheduleTable({ sessions, showDate = false, onEdit, onDe
               </td>
               <td className="lesson-name">
                 {/* Seçilen oturumun numarası adrese yazılır; detay sayfası onu App.jsx üzerinden alır. */}
-                <a className="lesson-link" href={`#session/${session.id}`}>{session.lesson}</a>
+                <a className={`lesson-link ${lessonColor(session.lesson)}`} href={`#session/${session.id}`}>
+                  {session.lesson}
+                </a>
               </td>
               <td>{session.room}</td>
               <td>
