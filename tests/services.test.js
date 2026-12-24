@@ -12,8 +12,8 @@ import {
   updateMember, updateMemberDue, updateMemberLessons, updateMemberMonthlyFee,
 } from '../src/services/member.service.js';
 
-const sessionValues = { date: '2026-12-17', time: '19:30', lessonTypeId: '2', roomId: '3', trainerId: '4' };
-const sessionBody = { date: '2026-12-17', time: '19.30', lessonTypeId: 2, roomId: 3, trainerId: 4 };
+const sessionValues = { date: '2026-12-17', time: '19:30', lessonTypeId: '2', roomId: '3', trainerId: '4', capacity: '12' };
+const sessionBody = { date: '2026-12-17', time: '19.30', lessonTypeId: 2, roomId: 3, trainerId: 4, capacity: 12 };
 
 const cases = [
   ['dashboard summary', () => getDashboardSummary(), '/api/dashboard/getDashboardSummary'],
