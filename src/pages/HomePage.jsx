@@ -3,8 +3,10 @@ import { useState } from 'react';
 import useResource from '../hooks/useResource.js';
 import { dateLabel, studioDate } from '../api.js';
 import { getDashboardSummary } from '../services/dashboard.service.js';
+import { getFinanceReport } from '../services/report.service.js';
 import { getTodaySessions } from '../services/session.service.js';
 import { Resource } from '../components/Feedback.jsx';
+import FinanceCards from '../components/FinanceCards.jsx';
 import StatCard from '../components/StatCard.jsx';
 import ScheduleTable from '../components/ScheduleTable.jsx';
 import Icon from '../components/Icon.jsx';
@@ -32,10 +34,13 @@ function TodaySchedule({ sessions, selectedRoom, onRoomChange }) {
   </>;
 }
 
+const loadMonth = (options) => getFinanceReport({ range: 'month', date: studioDate() }, options);
+
 export default function HomePage() {
   const [selectedRoom, setSelectedRoom] = useState('');
   const summary = useResource(getDashboardSummary);
   const sessions = useResource(getTodaySessions);
+  const finance = useResource(loadMonth);
 
   return <>
     <section className="studio-welcome" aria-labelledby="home-title">
@@ -69,11 +74,15 @@ export default function HomePage() {
       </div>}</Resource>
     </section>
 
+    <section aria-label="Bu ayın aidat özeti">
+      <Resource resource={finance}>{(data) => <FinanceCards report={data} label="Bu ayki" />}</Resource>
+    </section>
+
     <section className="panel schedule-panel" aria-labelledby="today-title">
       <div className="panel-heading">
         <div><span className="eyebrow">DERS PROGRAMI</span><h2 id="today-title">Bugünkü oturumlar</h2></div>
         <div className="schedule-actions">
-          <button className="icon-button schedule-refresh" type="button" aria-label="Genel bakışı yenile" title="Genel bakışı yenile" onClick={() => { summary.reload(); sessions.reload(); }}><Icon name="refresh" size={19} /></button>
+          <button className="icon-button schedule-refresh" type="button" aria-label="Genel bakışı yenile" title="Genel bakışı yenile" onClick={() => { summary.reload(); sessions.reload(); finance.reload(); }}><Icon name="refresh" size={19} /></button>
           <a className="button secondary" href="#sessions">Tüm program <Icon name="arrow" size={16} /></a>
         </div>
       </div>

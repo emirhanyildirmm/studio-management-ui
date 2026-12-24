@@ -50,3 +50,34 @@
 
 .form-title { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
 .form-title h2 { margin: 0; }
+
+.finance-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 24px; }
+.finance-card { background: var(--paper); border: 1px solid var(--border); border-radius: 13px; padding: 20px 22px; }
+.finance-card strong { display: block; font-size: 1.9rem; line-height: 1.2; margin: 6px 0; letter-spacing: -.02em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.finance-card.collected strong { color: #2f6b45; }
+.finance-card.pending strong { color: #8d5314; }
+
+.report-controls { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: flex-start; }
+.report-controls .heading-actions { width: auto; }
+.report-range { font-weight: 600; color: #334e3c; }
+.daily-bars { list-style: none; margin: 0; padding: 6px 26px 18px; display: flex; gap: 6px; }
+.daily-bars li { flex: 1; min-width: 0; text-align: center; }
+.bar-track { display: flex; align-items: flex-end; justify-content: center; height: 170px; border-bottom: 1px solid #c4cdbf; }
+.bar { width: min(100%, 44px); background: #4b7d5c; border-radius: 4px 4px 0 0; }
+.daily-bars li:hover .bar { background: #31593f; }
+.bar-label { display: block; font-size: .75rem; color: var(--muted); padding-top: 8px; min-height: 28px; }
+
+@media (max-width: 760px) {
+  .finance-grid { gap: 8px; }
+  .finance-card { padding: 15px 14px; }
+  .finance-card strong { font-size: 1.25rem; }
+  .daily-bars { padding-inline: 14px; gap: 3px; }
+  .bar-track { height: 130px; }
+}
+/* Yazdırırken yalnızca rapor kalır; tarayıcıdan PDF olarak kaydedilebilir. */
+@media print {
+  .sidebar, .toolbar, .app-footer, .heading-actions, .view-switch { display: none !important; }
+  .workspace { margin: 0; }
+  main { padding: 0; }
+  .bar { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
