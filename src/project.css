@@ -9,3 +9,6 @@
 .confirm-text strong { color: #25342b; }
 .confirm-dialog .feedback { padding: 16px 18px; margin: 0; }
 .confirm-dialog .form-actions { justify-content: flex-end; }
+
+.catalog-card h2 { overflow-wrap: anywhere; }
+.card-actions { display: flex; flex-wrap: wrap; gap: 4px 18px; border-top: 1px solid var(--border); padding-top: 12px; }
