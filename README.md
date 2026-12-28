@@ -2,10 +2,10 @@
 
 Ray Pilates, bir pilates stüdyosunun yöneticisi için web paneli. Yönetici üyeleri, ders programını, salonları, eğitmenleri ve aidatları tek yerden yönetir; tahsil edilen ve bekleyen tutarları ayrı ayrı görür.
 
-- **Hazırlayan:** [Ad Soyad]
+- **Hazırlayan:** Emirhan Yıldırım
 - **Dersler:** BPR215 İnternet Programcılığı I, BPR219 Yazılım Mimarisi
 - **Teknolojiler:** React, Vite, JavaScript, CSS
-- **API reposu:** [studio-management-api bağlantınız]
+- **API reposu:** [emirhanyildirmm/studio-management-api](https://github.com/emirhanyildirmm/studio-management-api)
 - **Başlangıç reposu:** [goncakoprulu/studio-management-starter](https://github.com/goncakoprulu/studio-management-starter) (kendi açıklaması: [docs/BASLANGIC_README.md](docs/BASLANGIC_README.md))
 
 ## Çalıştırma
