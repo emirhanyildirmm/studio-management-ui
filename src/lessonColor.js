@@ -1,9 +1,5 @@
-// Ders adından her zaman aynı renk numarasını üretir; Yoga her ekranda aynı renktedir.
-// Renklerin kendisi studio-theme.css içindeki --spring-0 … --spring-4 değişkenlerindedir.
+// Ders adının harf sayısına göre beş renkten birini seçer.
+// Aynı ders her ekranda aynı rengi alır: Yoga 4 harf → spring-4.
 export function lessonColor(name) {
-  const total = [...name.toLocaleLowerCase('tr-TR')].reduce(
-    (sum, letter) => (sum * 31 + letter.codePointAt(0)) >>> 0,
-    7,
-  );
-  return `spring-${total % 5}`;
+  return `spring-${name.length % 5}`;
 }

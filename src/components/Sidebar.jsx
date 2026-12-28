@@ -1,6 +1,6 @@
 // Sol menü bağlantılarını gruplar ve açık sayfayı işaretler.
 import Icon from './Icon.jsx';
-import { studio } from '../studio.js';
+import { studio } from '../data/studioData.js';
 
 const groups = [
   { label: 'Günlük işler', links: [

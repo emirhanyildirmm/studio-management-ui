@@ -11,10 +11,10 @@
   --primary-dark: #1a35a8;
   --tint: #e3e9fb;
   --danger: #b8322a;
-  --spring-0: #ffc53d;
-  --spring-1: #8fc1ff;
-  --spring-2: #ff8a76;
-  --spring-3: #cdb2ff;
+  --spring-0: #8fc1ff;
+  --spring-1: #ffc53d;
+  --spring-2: #cdb2ff;
+  --spring-3: #ff8a76;
   --spring-4: #63d6b2;
   color: var(--ink);
   background: var(--ground);
@@ -63,7 +63,7 @@ main { padding-top: 14px; }
 .primary:hover { background: var(--primary-dark); }
 .secondary { background: var(--paper); color: var(--ink); border-color: var(--border); }
 .secondary:hover { background: var(--tint); border-color: #b3c1ea; }
-.on-color-solid { background: var(--spring-0); color: var(--ink); }
+.on-color-solid { background: var(--spring-1); color: var(--ink); }
 .on-color-solid:hover { background: #ffd673; }
 .on-color { border-color: #8ea3f2; color: #fff; }
 .on-color:hover { background: #3a5ae2; }

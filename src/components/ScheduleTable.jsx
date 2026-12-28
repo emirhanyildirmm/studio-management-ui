@@ -28,7 +28,10 @@ export default function ScheduleTable({ sessions, showDate = false, onEdit, onDe
               </td>
               <td className="lesson-name">
                 {/* Seçilen oturumun numarası adrese yazılır; detay sayfası onu App.jsx üzerinden alır. */}
-                <a className={`lesson-link ${lessonColor(session.lesson)}`} href={`#session/${session.id}`}>
+                <a
+                  className={`lesson-link ${lessonColor(session.lesson)}`}
+                  href={`#session/${session.id}`}
+                >
                   {session.lesson}
                 </a>
               </td>

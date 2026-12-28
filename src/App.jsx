@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import DashboardLayout from './layouts/DashboardLayout.jsx';
 import { pageLabel } from './components/Sidebar.jsx';
-import { studio } from './studio.js';
+import { studio } from './data/studioData.js';
 import HomePage from './pages/HomePage.jsx';
 import CatalogPage from './pages/CatalogPage.jsx';
 import SessionsPage from './pages/SessionsPage.jsx';

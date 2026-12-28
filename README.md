@@ -1,12 +1,24 @@
-# Studio Management UI
-
-Ray Pilates, bir pilates stüdyosunun yöneticisi için web paneli. Yönetici üyeleri, ders programını, salonları, eğitmenleri ve aidatları tek yerden yönetir; tahsil edilen ve bekleyen tutarları ayrı ayrı görür.
+# Ray Pilates Yönetim Paneli
 
 - **Hazırlayan:** Emirhan Yıldırım
 - **Dersler:** BPR215 İnternet Programcılığı I, BPR219 Yazılım Mimarisi
-- **Teknolojiler:** React, Vite, JavaScript, CSS
-- **API reposu:** [emirhanyildirmm/studio-management-api](https://github.com/emirhanyildirmm/studio-management-api)
-- **Başlangıç reposu:** [goncakoprulu/studio-management-starter](https://github.com/goncakoprulu/studio-management-starter) (kendi açıklaması: [docs/BASLANGIC_README.md](docs/BASLANGIC_README.md))
+- **Kullanıcı:** Stüdyo yöneticisi
+
+Yönetici üyeleri, ders programını, salonları, eğitmenleri ve aidatları tek yerden yönetir. Tahsil edilen ve bekleyen tutarları ayrı ayrı görür.
+
+## Salonlar ve dersler
+
+- **Salon 1:** Reformer
+- **Salon 2:** Mat Pilates
+- **Salon 3:** Yoga
+
+## Teknik bilgiler
+
+- React 19.3.1, Vite 8.4.1, JavaScript, JSX, CSS
+- Yazı tipi: [Archivo](https://fontsource.org/fonts/archivo) (npm paketi)
+- Dallar: `main`, `developer`
+- API reposu: [emirhanyildirmm/studio-management-api](https://github.com/emirhanyildirmm/studio-management-api)
+- Başlangıç reposu: [goncakoprulu/studio-management-starter](https://github.com/goncakoprulu/studio-management-starter) (kendi açıklaması: [docs/BASLANGIC_README.md](docs/BASLANGIC_README.md))
 
 ## Çalıştırma
 
@@ -20,7 +32,7 @@ npm run dev
 
 3. Tarayıcıda `http://localhost:5173` adresini açın.
 
-Servis testleri: `npm test`. Üretim derlemesi: `npm run build`. Stüdyonun adı `src/studio.js` dosyasından değişir.
+Servis testleri: `npm test`. Üretim derlemesi: `npm run build`. Stüdyonun adı `src/data/studioData.js` dosyasından değişir.
 
 ## Hazır gelenler ve eklediklerim
 
@@ -46,9 +58,9 @@ Pilates aletinin (reformer) arabası ray üzerinde gider, yayları renklidir. Ge
 - `src/App.jsx`: Adrese göre sayfayı seçer. `#session/5` adresindeki `5`, `SessionDetailPage` sayfasına `sessionId` olarak gider.
 - `src/layouts/DashboardLayout.jsx`: Menü, üst çubuk ve alt bilginin ortak yerleşimi.
 - `src/pages/`: Her ekranın içeriği. Eklenenler: `SessionDetailPage`, `DuesPage`, `ReportsPage`.
-- `src/components/`: Tekrar kullanılan parçalar. Eklenenler: `DayRail`, `ConfirmDelete`, `WeekCalendar`, `CapacityBadge`, `FinanceCards`, `DailyBars`.
+- `src/components/`: Tekrar kullanılan parçalar. Eklenenler: `DayRail`, `SessionForm`, `WeekView`, `WeekCalendar`, `AddDue`, `TrainerFee`, `ConfirmDelete`, `CapacityBadge`, `FinanceCards`, `DailyBars`.
 - `src/services/`: API istekleri. Sayfalar `fetch` çağırmaz, buradaki fonksiyonları kullanır.
-- `src/lessonColor.js`: Ders adına göre renk seçer; aynı ders her ekranda aynı renktedir.
+- `src/lessonColor.js`: Ders adının harf sayısına göre renk seçer; aynı ders her ekranda aynı renktedir.
 - `src/studio-theme.css`: Renkler, yazı tipi ve ortak görünüm. `src/project.css`: Eklenen ekranların yerleşimi.
 - `src/api.js`: Ortak istek ve hata işleme.
 - `src/hooks/useResource.js`: Yükleniyor, hata ve veri durumlarını izler (hazır geldi).

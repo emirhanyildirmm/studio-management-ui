@@ -1,6 +1,6 @@
 // Üst çubuğu ve küçük ekranlarda menüyü açıp kapatan düğmeyi gösterir.
 import Icon from './Icon.jsx';
-import { studio } from '../studio.js';
+import { studio } from '../data/studioData.js';
 
 export default function Toolbar({ pageLabel, menuOpen, toggleMenu }) {
   return <header className="toolbar">

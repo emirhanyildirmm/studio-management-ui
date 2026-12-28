@@ -7,12 +7,15 @@ const LESSON_MINUTES = 60;
 const toMinutes = (time) => Number(time.slice(0, 2)) * 60 + Number(time.slice(3, 5));
 
 export default function DayRail({ sessions }) {
-  const rooms = [...new Set(sessions.map((session) => session.room))].sort((a, b) => a.localeCompare(b, 'tr'));
+  const rooms = [...new Set(sessions.map((session) => session.room))].sort((a, b) =>
+    a.localeCompare(b, 'tr'),
+  );
   // Çizgi 09.00-21.00 arasıdır; daha erken veya geç ders varsa genişler.
-  const starts = sessions.map((session) => toMinutes(session.time));
-  const first = Math.floor(Math.min(9 * 60, ...starts) / 60);
-  const last = Math.min(24, Math.ceil(Math.max(21 * 60, ...starts.map((start) => start + LESSON_MINUTES)) / 60));
+  const lessonHours = sessions.map((session) => Number(session.time.slice(0, 2)));
+  const first = Math.min(9, ...lessonHours);
+  const last = Math.min(24, Math.max(21, ...lessonHours.map((hour) => hour + 2)));
   const length = (last - first) * 60;
+  // Dersin yeri: başlangıç saatinin çizgi içindeki yüzdesi.
   const position = (minutes) => `${((minutes - first * 60) / length) * 100}%`;
   const now = toMinutes(studioTime());
   const hours = Array.from({ length: last - first + 1 }, (_, index) => first + index);
@@ -38,7 +41,10 @@ export default function DayRail({ sessions }) {
                   className={`rail-lesson ${lessonColor(session.lesson)}`}
                   href={`#session/${session.id}`}
                   title={`${session.time} ${session.lesson}, ${session.trainer}`}
-                  style={{ left: position(toMinutes(session.time)), width: `${(LESSON_MINUTES / length) * 100}%` }}
+                  style={{
+                    left: position(toMinutes(session.time)),
+                    width: `${(LESSON_MINUTES / length) * 100}%`,
+                  }}
                 >
                   <span>{session.time}</span>
                   <strong>{session.lesson}</strong>
