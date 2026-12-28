@@ -14,6 +14,11 @@ export function getSessions({ date, roomId } = {}, options) {
   return request(`/api/sessions/getSessions${suffix}`, options);
 }
 
+// Verilen günün haftasındaki bütün oturumlar tek istekle gelir.
+export function getWeekSessions(date, options) {
+  return request(`/api/sessions/getWeekSessions?date=${date}`, options);
+}
+
 export function getSessionById(id, options) {
   return request(`/api/sessions/getSessionById/${id}`, options);
 }
@@ -26,6 +31,7 @@ function toSessionBody(values) {
     lessonTypeId: Number(values.lessonTypeId),
     roomId: Number(values.roomId),
     trainerId: Number(values.trainerId),
+    capacity: Number(values.capacity),
   };
 }
 
@@ -35,4 +41,24 @@ export function createSession(values) {
 
 export function updateSession(id, values) {
   return request(`/api/sessions/updateSession/${id}`, { method: 'PUT', body: toSessionBody(values) });
+}
+
+export function deleteSession(id) {
+  return request(`/api/sessions/deleteSession/${id}`, { method: 'DELETE' });
+}
+
+// Oturumun kayıtlı ve bekleyen üyeleri, kayıt sırasıyla gelir.
+export function getSessionMembers(sessionId, options) {
+  return request(`/api/sessions/getSessionMembers/${sessionId}`, options);
+}
+
+export function addSessionMember(sessionId, memberId) {
+  return request(`/api/sessions/addSessionMember/${sessionId}`, {
+    method: 'POST',
+    body: { memberId: Number(memberId) },
+  });
+}
+
+export function removeSessionMember(sessionId, memberId) {
+  return request(`/api/sessions/removeSessionMember/${sessionId}/${memberId}`, { method: 'DELETE' });
 }

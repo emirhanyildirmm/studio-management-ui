@@ -22,6 +22,11 @@ export function updateMember(memberId, name) {
   });
 }
 
+// Aynı adlı üyeler olabileceği için silinecek kayıt adıyla değil numarasıyla belirtilir.
+export function deleteMember(memberId) {
+  return request(`/api/members/deleteMember/${memberId}`, { method: 'DELETE' });
+}
+
 export function getMemberLessons(memberId, options) {
   return request(`/api/members/getMemberLessons/${memberId}`, options);
 }
@@ -53,4 +58,13 @@ export function updateMemberDue(memberId, period, { amount, isPaid }) {
     method: 'PUT',
     body: { amount: Number(amount), isPaid },
   });
+}
+
+// Seçilen dönemin bütün aidat kayıtları, üye adlarıyla birlikte gelir.
+export function getMemberDues(period, options) {
+  return request(`/api/members/getMemberDues/${period}`, options);
+}
+
+export function deleteMemberDue(memberId, period) {
+  return request(`/api/members/deleteMemberDue/${memberId}/${period}`, { method: 'DELETE' });
 }

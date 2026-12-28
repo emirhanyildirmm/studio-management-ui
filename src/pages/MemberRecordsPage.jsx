@@ -186,13 +186,18 @@ export default function MemberRecordsPage({ kind, memberId }) {
   return (
     <>
       <PageHeading
-        title={isDues ? 'Aidatlar' : 'Ders Kayıtları'}
+        title={isDues ? 'Üye Aidatı' : 'Ders Kayıtları'}
         description={
           isDues
             ? 'Üye aidatlarını ve aylık ödeme durumlarını takip edin.'
             : 'Üyelerin katıldığı ders türlerini yönetin.'
         }
       >
+        {isDues && (
+          <a className="button secondary" href="#dues">
+            Tüm aidatlar
+          </a>
+        )}
         <button
           className="button secondary"
           onClick={() => {
