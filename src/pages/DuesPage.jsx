@@ -192,6 +192,9 @@ export default function DuesPage() {
             );
           }}
         </Resource>
+        <div className="panel-footnote">
+          Yalnızca seçilen dönemde aidatı girilmiş üyeler listelenir.
+        </div>
       </section>
     </>
   );
