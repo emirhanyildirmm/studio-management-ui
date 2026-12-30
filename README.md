@@ -69,3 +69,7 @@ Pilates aletinin (reformer) arabası ray üzerinde gider, yayları renklidir. Ge
 
 `MembersPage` → `ConfirmDelete` → `deleteMember()` (`member.service.js`) → `request()` (`api.js`) → `DELETE /api/members/deleteMember/{id}`.
 API 204 dönerse pencere kapanır ve liste yeniden istenir. 409 dönerse pencere açık kalır, API'nin açıklaması gösterilir.
+
+## Sunum sonrası değişiklikler
+
+- **Aidatlar sayfası:** Listenin altına, yalnızca seçilen dönemde aidatı girilmiş üyelerin göründüğünü belirten bir not eklendi. Bütün üyelerin listelenmemesi eksiklik gibi anlaşılıyordu. Dosya: `src/pages/DuesPage.jsx`
